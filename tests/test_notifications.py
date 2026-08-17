@@ -14,3 +14,13 @@ def test_notify_cancelled_appends_to_outbox():
     assert message in service.outbox
     assert "cancelled" in message.subject.lower()
     assert "scheduling conflict" in message.body
+
+
+def test_notify_cancelled_includes_exact_reason():
+    service = NotificationService()
+    reasons = ["Patient had a family emergency", "Doctor recommended rescheduling", "Felt much better today"]
+    for reason in reasons:
+        message = service.notify_cancelled("a2", "p2", reason)
+        assert message.patient_id == "p2"
+        assert f"Reason: {reason}." in message.body
+
