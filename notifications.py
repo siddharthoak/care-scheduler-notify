@@ -31,11 +31,11 @@ class NotificationService:
         self.outbox.append(message)
         return message
 
-    def notify_cancelled(self, appointment_id: str, patient_id: str) -> OutboxMessage:
+    def notify_cancelled(self, appointment_id: str, patient_id: str, cancellation_reason: str) -> OutboxMessage:
         message = OutboxMessage(
             patient_id=patient_id,
             subject="Appointment cancelled",
-            body=f"Your appointment ({appointment_id}) has been cancelled.",
+            body=f"Your appointment ({appointment_id}) has been cancelled. Reason: {cancellation_reason}.",
         )
         self.outbox.append(message)
         return message
